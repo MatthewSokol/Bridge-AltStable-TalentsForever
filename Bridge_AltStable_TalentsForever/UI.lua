@@ -1,0 +1,112 @@
+-- What shows in AltStable: a status icon and plan lines on the Spec cell's tooltip, click to open
+-- the plan in Talents Forever, shift-click to link it in chat, and the same two in the right-click
+-- menu. Hooks only AltStable's own public functions, after they run.
+local _, ns = ...
+
+ns.problems = {}
+local ICON = {
+    ok = "|TInterface\\RaidFrame\\ReadyCheck-Ready:12|t",
+    spend = "|TInterface\\RaidFrame\\ReadyCheck-Waiting:12|t",
+    off = "|TInterface\\RaidFrame\\ReadyCheck-NotReady:12|t",
+}
+local STATUS = { ok = "|cff33ff99On plan|r", spend = "|cffffd100Points to spend|r", off = "|cffff5555Off plan|r",
+    unread = "|cffaaaaaaTalents not read yet|r", stale = "|cffaaaaaaSaved by an older Talents Forever|r" }
+
+local function Entry(char)
+    return char and char.guid and ns.PlanFor(char.guid, char.class)
+end
+
+function ns.OpenPlan(entry)
+    local tf = _G.TalentsForeverBook
+    if not (entry and tf and tf.OpenLink and tf.Encode) then return end
+    if entry.stale then ns.Print("Log in on that character once so Talents Forever updates its plan.") return end
+    local p = ns.CopyPlan(entry.plan)
+    -- Talents Forever outlines a build only on the class it shows: show the plan's class first.
+    if tf.plan and tf.plan.cls ~= p.cls and tf.SetClass then tf.SetClass(p.cls) end
+    tf.OpenLink(tf.Encode(p))
+    ns.Log("basic", "Opened a " .. p.cls:lower() .. " plan in Talents Forever.")
+end
+function ns.LinkPlan(entry)
+    local tf = _G.TalentsForeverBook
+    if entry and tf and tf.InsertLink then tf.InsertLink(ns.CopyPlan(entry.plan)) end
+end
+
+local function TipLines(entry, cmp)
+    if not entry then return { "|cffaaaaaaNo Talents Forever plan for this character.|r" } end
+    local p, trees, parts = entry.plan, ns.TreeNames(entry.plan.cls), {}
+    for ti, row in ipairs(p.ranks) do
+        local n = 0
+        for _, r in ipairs(row) do n = n + r end
+        parts[ti] = (trees[ti] or "?") .. " " .. n
+    end
+    local lines = { "|cffffd100Talents Forever plan|r",
+        { "Plan:", entry.name .. (entry.count > 1 and (" (1 of " .. entry.count .. ")") or "") },
+        { "Points:", table.concat(parts, " \194\183 ") },
+        { "Status:", STATUS[cmp.kind] } }
+    if cmp.kind == "off" then lines[#lines + 1] = { "Not in the plan:", cmp.offName } end
+    if cmp.free and cmp.free > 0 then lines[#lines + 1] = { "Free points:", tostring(cmp.free) } end
+    if cmp.next then lines[#lines + 1] = { "Next:", cmp.next.name .. " " .. cmp.next.rank .. "/" .. cmp.next.max } end
+    lines[#lines + 1] = "|cff33ff99Click: open in Talents Forever. Shift-click: link in chat.|r"
+    return lines
+end
+
+local function OnClick(tip)
+    local entry = tip.astfEntry
+    if not entry then return end
+    if IsShiftKeyDown() then ns.LinkPlan(entry) else ns.OpenPlan(entry) end
+end
+
+local function Decorate(row, i, char)
+    local tip, cell = row.cellTips and row.cellTips[i], row.cells and row.cells[i]
+    local entry = Entry(char)
+    local cmp = entry and ns.Compare(entry, ns.RealFor(char.guid, char.class), char.level) or {}
+    if cell and ICON[cmp.kind] then cell:SetText((cell:GetText() or "") .. " " .. ICON[cmp.kind]) end
+    if not tip then return end
+    tip.astfEntry = entry
+    -- AltStable shows cdLines under its own Spec lines; nothing else uses them on this cell.
+    tip.cdLines = TipLines(entry, cmp)
+    if not tip.astfHooked then
+        tip.astfHooked = true
+        tip:RegisterForClicks("LeftButtonUp")
+        tip:HookScript("OnClick", OnClick)
+    end
+end
+
+local function AddMenuEntries(out, char)
+    local entry = Entry(char)
+    local why = (not entry and "No Talents Forever plan for this character.")
+        or (entry.stale and "Log in on this character once so Talents Forever updates its plan.") or nil
+    local at = #out -- just above Forget, the menu's last entry
+    table.insert(out, at, { id = "astf_link", text = "Link plan in chat", disabled = why and true or nil, why = why })
+    table.insert(out, at, { id = "astf_open", text = "Open plan in Talents Forever", disabled = why and true or nil, why = why })
+end
+
+function ns.Install()
+    if not (AltStable and type(AltStable.RenderRow) == "function") then
+        ns.problems[#ns.problems + 1] = "AltStable.RenderRow is missing: no plan on the Spec cell."
+    else
+        hooksecurefunc(AltStable, "RenderRow", function(row, char, _, columns)
+            for i, col in ipairs(columns or {}) do
+                if col.field == "talentSpec" then
+                    local ok, err = pcall(Decorate, row, i, char)
+                    if not ok then ns.Log("verbose", "Spec cell: " .. tostring(err)) end
+                end
+            end
+        end)
+    end
+    local entries, invoke = AltStable and AltStable.CharacterMenuEntries, AltStable and AltStable.CharacterMenuInvoke
+    if type(entries) ~= "function" or type(invoke) ~= "function" then
+        ns.problems[#ns.problems + 1] = "AltStable's character menu is missing: no menu entries."
+        return
+    end
+    AltStable.CharacterMenuEntries = function(char)
+        local out = entries(char)
+        if type(out) == "table" and #out > 0 then pcall(AddMenuEntries, out, char) end
+        return out
+    end
+    AltStable.CharacterMenuInvoke = function(id, char)
+        if id == "astf_open" then ns.OpenPlan(Entry(char)) return true end
+        if id == "astf_link" then ns.LinkPlan(Entry(char)) return true end
+        return invoke(id, char)
+    end
+end

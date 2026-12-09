@@ -34,12 +34,14 @@ end
 function ns.StatusLines()
     local tf = _G.TalentsForeverBook
     local roster = AltStable and AltStable.RosterPlugin and AltStable.RosterPlugin.Talents
-    return {
+    local lines = {
         "AltStable: " .. ((AltStable and AltStable.RenderRow) and "|cff33ff99ready|r" or "|cffff5555missing|r"),
         "Talents Forever: " .. ((tf and tf.OpenLink) and "|cff33ff99ready|r" or "|cffff5555missing|r"),
         "AltStable Roster (alts' real talents): "
             .. (roster and "|cff33ff99loaded|r" or "|cffffd100not loaded - on/off/plan status needs it|r"),
     }
+    for _, p in ipairs(ns.problems or {}) do lines[#lines + 1] = "|cffff5555" .. p .. "|r" end
+    return lines
 end
 
 local function Dropdown(parent, name, y, values, get, set)
