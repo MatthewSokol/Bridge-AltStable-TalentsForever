@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: Integration: AltStable + Talents Forever
 ## Notes: Shows each alt's Talents Forever plan in AltStable: on plan or not, the next talent, and a click to open the plan.
-## Author: MatthewSokol
+## Author: ViperXpyro
 ## Version: @project-version@
 ## Dependencies: AltStable, TalentsForeverBook
 ## X-Bridge: AltStable, TalentsForeverBook
