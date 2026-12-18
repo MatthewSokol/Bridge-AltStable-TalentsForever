@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- **Settings in Esc > Options and Integrations:** the settings are now a page in Esc > Options > AddOns instead of a separate window. With the Integrations hub installed, `/astf` opens this bridge's tab there, and Integrations can recommend the bridge to players who have the two addons it connects.
+
 ### Added
 - **Plan status in AltStable:** a check, question mark or cross on each alt's Spec cell says whether its talents follow its Talents Forever plan, have points to spend, or went off plan.
 - **Plan tooltip:** the Spec cell's tooltip shows the plan's name, its points per tree, free points and the next talent to take.

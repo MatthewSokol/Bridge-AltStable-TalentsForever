@@ -2,7 +2,7 @@
 
 A standing checklist: each unit of work adds its group under 2, so it always holds everything the next release needs tested. Every row starts with an outline id. `auto executed` rows Claude runs; untagged rows are yours, in game. A problem written on a row is a failed test and blocks the release unless you defer it.
 
-**Waiting since the last release** (none yet: the first will be 0.1.0): **1 change, 10 rows.**
+**Waiting since the last release** (none yet: the first will be 0.1.0): **2 changes, 14 rows.**
 
 ## 1 Automated · 0 / 1
 
@@ -19,3 +19,10 @@ A standing checklist: each unit of work adds its group under 2, so it always hol
 - [ ] 2.7 Right-clicking an alt shows "Open plan in Talents Forever" and "Link plan in chat" above Forget, and both work; on an alt with no plan they're greyed out with the reason [beta]
 - [ ] 2.8 An alt with unspent talent points shows a yellow question mark, and its tooltip names the next talent to take [release]
 - [ ] 2.9 `/astf` opens the settings; the chat logging dropdown keeps the choice after `/reload` [release]
+
+## 3 Settings in Esc > Options and Integrations · 0 / 4
+
+- [ ] 3.1 After a full game restart, Esc > Options > AddOns lists "Bridge: AltStable<>Talents Forever" with the Chat logging dropdown and the status lines; a choice there sticks after `/reload` [beta]
+- [ ] 3.2 With Integrations installed, `/astf` and `/astf settings` open Integrations on this bridge's tab, showing the same page [beta]
+- [ ] 3.3 With Integrations disabled, `/astf settings` opens Esc > Options on this bridge's page [release]
+- [ ] 3.4 With this bridge disabled but both its addons enabled, Integrations' Recommended tab lists it under Ready to connect [release]
