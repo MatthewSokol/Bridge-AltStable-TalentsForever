@@ -1,10 +1,10 @@
--- Bridge: AltStable<>Talents Forever. Core: chat logging, the settings window and /astf.
+-- Integration: AltStable + Talents Forever. Core: chat logging, the settings window and /astf.
 -- The bridge only reads the other two addons' data and calls their own functions; it never
 -- edits their saved data.
 local ADDON_NAME, ns = ...
 _G.BridgeAltStableTF = ns -- for /dump; not an API
 
-function ns.Print(msg) print("|cff33ff99Bridge AltStable<>TF|r: " .. msg) end
+function ns.Print(msg) print("|cff33ff99AltStable + TF|r: " .. msg) end
 
 -- Chat logging: off, basic or verbose (/astf log, the settings dropdown). Routine lines only:
 -- warnings and replies to commands always print. Default off on every build; only an explicit
@@ -62,10 +62,10 @@ local function Dropdown(parent, name, y, values, get, set)
     return dd
 end
 
--- The settings page: Esc > Options > AddOns > "Bridge: AltStable<>Talents Forever". It's named after the
+-- The settings page: Esc > Options > AddOns > "Integration: AltStable + Talents Forever". It's named after the
 -- TOC title, so the Integrations hub (when installed) can show it on this bridge's tab. Registered at
 -- PLAYER_LOGIN, after every addon's files have run, so the hub's hooks see it.
-local TITLE = "Bridge: AltStable<>Talents Forever"
+local TITLE = "Integration: AltStable + Talents Forever"
 local panel, category
 local function BuildPanel()
     local f = CreateFrame("Frame")

@@ -22,7 +22,7 @@ A standing checklist: each unit of work adds its group under 2, so it always hol
 
 ## 3 Settings in Esc > Options and Integrations · 0 / 4
 
-- [ ] 3.1 After a full game restart, Esc > Options > AddOns lists "Bridge: AltStable<>Talents Forever" with the Chat logging dropdown and the status lines; a choice there sticks after `/reload` [beta]
+- [ ] 3.1 After a full game restart, Esc > Options > AddOns lists "Integration: AltStable + Talents Forever" with the Chat logging dropdown and the status lines; a choice there sticks after `/reload` [beta]
 - [ ] 3.2 With Integrations installed, `/astf` and `/astf settings` open Integrations on this bridge's tab, showing the same page [beta]
 - [ ] 3.3 With Integrations disabled, `/astf settings` opens Esc > Options on this bridge's page [release]
 - [ ] 3.4 With this bridge disabled but both its addons enabled, Integrations' Recommended tab lists it under Ready to connect [release]

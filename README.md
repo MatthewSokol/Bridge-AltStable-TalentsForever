@@ -1,4 +1,4 @@
-# Bridge: AltStable<>Talents Forever
+# Integration: AltStable + Talents Forever
 
 A small World of Warcraft: Forever addon that shows each alt's **Talents Forever** plan inside **AltStable**.
 

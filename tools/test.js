@@ -32,7 +32,7 @@ test("no writes to other addons' data, no test hooks", () => {
 test("follows the Integrations bridge pattern", () => {
   const field = (k) => (toc.match(new RegExp("^## " + k + ": *(.+?)\\s*$", "m")) || [])[1];
   const title = field("Title");
-  if (!/^Bridge: .+<>.+$/.test(title || "")) throw new Error("Title isn't Bridge: A<>B");
+  if (!/^Integration: .+ \+ .+$/.test(title || "")) throw new Error("Title isn't Integration: A + B");
   const bridged = (field("X-Bridge") || "").split(/\s*,\s*/).filter(Boolean);
   const deps = (field("Dependencies") || "").split(/\s*,\s*/).filter(Boolean);
   if (bridged.length !== 2 || bridged.some((f) => !deps.includes(f))) throw new Error("X-Bridge must name the two Dependencies");

@@ -1,5 +1,5 @@
 ## Interface: 16001
-## Title: Bridge: AltStable<>Talents Forever
+## Title: Integration: AltStable + Talents Forever
 ## Notes: Shows each alt's Talents Forever plan in AltStable: on plan or not, the next talent, and a click to open the plan.
 ## Author: MatthewSokol
 ## Version: @project-version@
