@@ -62,39 +62,47 @@ local function Dropdown(parent, name, y, values, get, set)
     return dd
 end
 
-local panel
+-- The settings page: Esc > Options > AddOns > "Bridge: AltStable<>Talents Forever". It's named after the
+-- TOC title, so the Integrations hub (when installed) can show it on this bridge's tab. Registered at
+-- PLAYER_LOGIN, after every addon's files have run, so the hub's hooks see it.
+local TITLE = "Bridge: AltStable<>Talents Forever"
+local panel, category
 local function BuildPanel()
-    local f = CreateFrame("Frame", "BridgeAltStableTFOptions", UIParent, "BasicFrameTemplateWithInset")
-    f:SetSize(380, 200)
-    f:SetPoint("CENTER")
-    f:SetFrameStrata("DIALOG")
-    f:EnableMouse(true)
-    f:SetMovable(true)
-    f:RegisterForDrag("LeftButton")
-    f:SetScript("OnDragStart", f.StartMoving)
-    f:SetScript("OnDragStop", f.StopMovingOrSizing)
-    tinsert(UISpecialFrames, "BridgeAltStableTFOptions")
-    if f.TitleText then f.TitleText:SetText("Bridge: AltStable<>Talents Forever") end
+    local f = CreateFrame("Frame")
+    f.name = TITLE
+    local title = f:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+    title:SetPoint("TOPLEFT", 16, -16)
+    title:SetText(TITLE)
     local label = f:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    label:SetPoint("TOPLEFT", 16, -34)
+    label:SetPoint("TOPLEFT", 16, -50)
     label:SetText("Chat logging")
-    Dropdown(f, "BridgeAltStableTFLogDropDown", -50, function()
+    Dropdown(f, "BridgeAltStableTFLogDropDown", -66, function()
         local list = { "off", "basic" }
         if ns.IsDevBuild() or ns.ChatLevel() == "verbose" then list[3] = "verbose" end
         return list
     end, ns.ChatLevel, ns.SetChatLevel)
     local status = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    status:SetPoint("TOPLEFT", 16, -92)
-    status:SetWidth(348)
+    status:SetPoint("TOPLEFT", 16, -108)
+    status:SetWidth(560)
     status:SetJustifyH("LEFT")
     status:SetSpacing(3)
     f:SetScript("OnShow", function() status:SetText(table.concat(ns.StatusLines(), "\n")) end)
-    f:Hide()
+    if Settings and Settings.RegisterCanvasLayoutCategory then
+        category = Settings.RegisterCanvasLayoutCategory(f, TITLE)
+        Settings.RegisterAddOnCategory(category)
+    elseif InterfaceOptions_AddCategory then
+        InterfaceOptions_AddCategory(f)
+    end
     return f
 end
+-- /astf settings: this bridge's tab in Integrations when that's loaded, else the Options page.
 function ns.OpenOptions()
-    panel = panel or BuildPanel()
-    panel:Show()
+    if Integrations and Integrations.Open then return Integrations.Open(ADDON_NAME) end
+    if category and Settings and Settings.OpenToCategory then
+        Settings.OpenToCategory(category.GetID and category:GetID() or category.ID)
+    elseif panel and InterfaceOptionsFrame_OpenToCategory then
+        InterfaceOptionsFrame_OpenToCategory(panel)
+    end
 end
 
 local HELP = {
@@ -121,7 +129,12 @@ end
 
 local ev = CreateFrame("Frame")
 ev:RegisterEvent("ADDON_LOADED")
-ev:SetScript("OnEvent", function(_, _, name)
+ev:RegisterEvent("PLAYER_LOGIN")
+ev:SetScript("OnEvent", function(_, event, name)
+    if event == "PLAYER_LOGIN" then
+        panel = panel or BuildPanel()
+        return
+    end
     if name ~= ADDON_NAME then return end
     BridgeAltStableTFDB = BridgeAltStableTFDB or {}
     ev:UnregisterEvent("ADDON_LOADED")

@@ -4,6 +4,8 @@
 ## Author: MatthewSokol
 ## Version: @project-version@
 ## Dependencies: AltStable, TalentsForeverBook
+## X-Bridge: AltStable, TalentsForeverBook
+## X-Bridge-Command: /astf
 ## SavedVariables: BridgeAltStableTFDB
 ## Category: Character
 ## X-Website: https://github.com/MatthewSokol/Bridge-AltStable-TalentsForever
