@@ -18,7 +18,7 @@ Needs AltStable (with its Roster module, for the alts' real talents) and Talents
 
 ## Works with Integrations
 
-[Integrations](https://github.com/MatthewSokol/Integrations) (`/intg`) gathers your bridges in one window, shows this bridge's settings on its own tab, and recommends bridges for the addons you have. It's optional: this bridge works the same without it.
+[Integrations](https://www.curseforge.com/projects/1885182) (`/intg`) gathers your bridges in one window, shows this bridge's settings on its own tab, and recommends bridges for the addons you have. It's optional: this bridge works the same without it.
 
 ## License
 
