@@ -37,7 +37,7 @@ Background: a dark charcoal-brown round badge with a thin bronze rim, on a fully
 Output: 1024x1024 PNG with an alpha channel, square, no drop shadow outside the badge.
 ```
 
-Send me the image: I'll make `docs/icon.png` (400x400), `Icon.tga` (64x64) for the AddOns list, and `docs/icon-source.png`.
+Done 2026-12-18: `docs/icon-source.png` (the original), `docs/icon.png` (400x400, the CurseForge logo) and `Icon.tga` (64x64, the TOC's `IconTexture`, shown in the AddOns list).
 
 ## 4 Screenshots
 

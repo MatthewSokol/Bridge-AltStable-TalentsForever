@@ -8,6 +8,7 @@
 ## X-Bridge-Command: /astf
 ## SavedVariables: BridgeAltStableTFDB
 ## Category: Character
+## IconTexture: Interface\AddOns\Bridge_AltStable_TalentsForever\Icon
 ## X-Website: https://github.com/MatthewSokol/Bridge-AltStable-TalentsForever
 ## X-License: MIT
 
