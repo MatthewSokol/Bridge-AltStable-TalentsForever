@@ -2,7 +2,7 @@
 
 ## 1 Create the project (your account)
 
-CurseForge > Create Project > World of Warcraft > Addon. Then send the Project ID back: it goes in the TOC as `## X-Curse-Project-ID`, and in Integrations' library so its Get buttons link here instead of a search. The project can stay unpublished until the first Beta.
+Created 2026-12-18, Project ID **1885633**. (CurseForge > Create Project > World of Warcraft > Addon.) It is in the TOC as `## X-Curse-Project-ID`, and goes in Integrations' library so its Get buttons link here instead of a search. The project can stay unpublished until the first Beta.
 
 | Field | Value |
 | --- | --- |

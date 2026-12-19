@@ -9,6 +9,7 @@
 ## SavedVariables: BridgeAltStableTFDB
 ## Category: Character
 ## IconTexture: Interface\AddOns\Bridge_AltStable_TalentsForever\Icon
+## X-Curse-Project-ID: 1885633
 ## X-Website: https://github.com/MatthewSokol/Bridge-AltStable-TalentsForever
 ## X-License: MIT
 
