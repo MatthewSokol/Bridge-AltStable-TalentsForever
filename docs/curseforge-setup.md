@@ -2,7 +2,7 @@
 
 ## 1 Create the project (your account)
 
-Created 2026-12-18, Project ID **1885633**. (CurseForge > Create Project > World of Warcraft > Addon.) It is in the TOC as `## X-Curse-Project-ID`, and goes in Integrations' library so its Get buttons link here instead of a search. The project can stay unpublished until the first Beta.
+Created 2026-12-18, Project ID **1885633**. (CurseForge > Create Project > World of Warcraft > Addon.) It is in the TOC as `## X-Curse-Project-ID`, and goes in Integrations' library (`url` in its `Library.lua`) once the first Beta is published, so its Get buttons link here: until then the page isn't public, and `url = nil` makes the button say so. The project can stay unpublished until the first Beta.
 
 | Field | Value |
 | --- | --- |
