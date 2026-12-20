@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Added
+- **Demo tour:** `/astf demo` shows the bridge on four made-up alts in AltStable's own window: the plan marks, the tooltip, the plan opened in Talents Forever and the menu. Your alts come back when it ends, and nothing is saved.
+
+### Fixed
+- **A Spec cell click that opens nothing now says why** in chat (no plan, Talents Forever not ready, or a plan it couldn't read).
+
 ## [0.1.0] - 2026-12-19
 
 ### Changed

@@ -2,7 +2,7 @@
 
 A standing checklist: each unit of work adds its group under 2, so it always holds everything the next release needs tested. Every row starts with an outline id. `auto executed` rows Claude runs; untagged rows are yours, in game. A problem written on a row is a failed test and blocks the release unless you defer it.
 
-**Waiting since the last release** (none yet: the first will be 0.1.0): **2 changes, 14 rows.**
+**Waiting since the last release** (none yet: the first will be 0.1.0): **3 changes, 18 rows.**
 
 ## 1 Automated · 0 / 1
 
@@ -26,3 +26,11 @@ A standing checklist: each unit of work adds its group under 2, so it always hol
 - [ ] 3.2 With Integrations installed, `/astf` and `/astf settings` open Integrations on this bridge's tab, showing the same page [release] [P2]
 - [ ] 3.3 With Integrations disabled, `/astf settings` opens Esc > Options on this bridge's page [release] [P2]
 - [ ] 3.4 With this bridge disabled but both its addons enabled, Integrations' Recommended tab lists it under Ready to connect [release] [P2]
+
+## 4 Demo tour and click messages · 0 / 4
+
+- [ ] 4.1 `/astf demo` opens AltStable on Account Summary with four made-up alts (check, question mark, cross, one without a mark), the DEMO label and the tour panel; your own alts are hidden [beta] [P1]
+- [ ] 4.2 Step 3 (Next twice, or `/astf demo open`) opens Talents Forever on the first alt's plan, outlined in gold; Load it says it's off in the tour [release] [P2]
+- [ ] 4.3 End tour (or `/reload` mid-tour) brings your own alts back, and AltStable lists no Demo or Sample alt afterwards [beta] [P1]
+- [ ] 4.4 Clicking a Spec cell either opens the plan or says in chat why not; with `/astf log verbose` each click prints "Spec cell clicked" [release] [P2]
+

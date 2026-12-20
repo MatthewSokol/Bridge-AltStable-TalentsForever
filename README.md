@@ -7,6 +7,8 @@ A small World of Warcraft: Forever addon that shows each alt's **Talents Forever
 - **Click** the Spec cell to open that alt's plan in Talents Forever, outlined on the trees next to yours. **Shift-click** puts a link to the plan in chat.
 - **Right-click menu:** "Open plan in Talents Forever" and "Link plan in chat".
 
+New here? Type `/astf demo` for a one-minute tour on made-up alts.
+
 Needs AltStable (with its Roster module, for the alts' real talents) and Talents Forever. Each alt's real talents are read when you log in on it with AltStable's Roster enabled.
 
 ## Commands
@@ -14,6 +16,7 @@ Needs AltStable (with its Roster module, for the alts' real talents) and Talents
 - `/astf` - settings (also `/astf settings`, `/astf options`)
 - `/astf status` - what the bridge can see
 - `/astf log off|basic|verbose` - chat logging
+- `/astf demo` - the tour (`/astf demo off` ends it)
 - `/astf help` - this list
 
 ## Works with Integrations

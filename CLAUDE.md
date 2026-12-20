@@ -17,3 +17,16 @@ Pipeline: `.devroutine/pipeline.json`, run with the dev-routine skill.
 - Read the other addons' data and call their own functions only. Never write to `AltStableDB`, `AltStableRosterDB` or `TalentsForeverBookDB`, and never use `AltStable._test`.
 - Every hook checks that the function it wraps exists, and `/astf status` says when one is missing.
 - No real character, guild or realm names anywhere in the repo.
+
+## Demo
+
+`/astf demo` (Demo.lua for the made-up alts, Tour.lua for the steps, DemoShots.lua for the dev-only screenshot mode). AltStable has no demo of its own and its window reads AltStableDB directly, so the tour adds four made-up alts to AltStableDB in memory, hides the player's own (IsCharacterHidden), and removes them on End tour, PLAYER_LEAVING_WORLD and PLAYER_LOGOUT, before the game saves (the user chose this over a separate preview window, 2026-12-20). Meanwhile AltStable's "ALTSTABLE" addon messages and live sync are blocked, so no other account gets the made-up alts, and Talents Forever's Load it is refused. The plans are each class's #1 popular build from Talents Forever's own list. Only the alt of the player's own class opens in Talents Forever: another class would make TF.SetClass save a plan.
+
+| Step | Shows | Screenshot |
+| --- | --- | --- |
+| marks | Account Summary with check, question mark and cross, one alt without a plan | docs/screenshots/roster.png |
+| tooltip | Hover the question-mark alt's Spec cell: plan, points, free points, next talent | docs/screenshots/tooltip.png |
+| open | The own-class alt's plan opened in Talents Forever, outlined in gold | docs/screenshots/plan.png |
+| menu | Right-click and shift-click | none |
+| done | How to start for real | none |
+
