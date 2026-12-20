@@ -18,12 +18,20 @@ end
 
 function ns.OpenPlan(entry)
     local tf = _G.TalentsForeverBook
-    if not (entry and tf and tf.OpenLink and tf.Encode) then return end
+    -- Every way out says why in chat: a silent return looked like a dead click (2026-12-20 sitting).
+    if not entry then ns.Print("No Talents Forever plan for this character.") return end
+    if not (tf and tf.OpenLink and tf.Encode) then ns.Print("Talents Forever isn't ready: /astf status says why.") return end
     if entry.stale then ns.Print("Log in on that character once so Talents Forever updates its plan.") return end
     local p = ns.CopyPlan(entry.plan)
     -- Talents Forever outlines a build only on the class it shows: show the plan's class first.
-    if tf.plan and tf.plan.cls ~= p.cls and tf.SetClass then tf.SetClass(p.cls) end
-    tf.OpenLink(tf.Encode(p))
+    if tf.plan and tf.plan.cls ~= p.cls then
+        -- In the tour that would change your saved plans: the tour opens only your own class.
+        if ns.demo then ns.Print("In the tour, only the alt of your own class opens in Talents Forever.") return end
+        if tf.SetClass then tf.SetClass(p.cls) end
+    end
+    local ok, opened = pcall(function() return tf.OpenLink(tf.Encode(p)) end)
+    if not ok then ns.Print("Talents Forever couldn't open the plan: " .. tostring(opened)) return end
+    if not opened then ns.Print("Talents Forever couldn't read the plan.") return end
     ns.Log("basic", "Opened a " .. p.cls:lower() .. " plan in Talents Forever.")
 end
 function ns.LinkPlan(entry)
@@ -52,6 +60,7 @@ end
 
 local function OnClick(tip)
     local entry = tip.astfEntry
+    ns.Log("verbose", "Spec cell clicked" .. (entry and "" or " (no plan)") .. ".")
     if not entry then return end
     if IsShiftKeyDown() then ns.LinkPlan(entry) else ns.OpenPlan(entry) end
 end
@@ -105,6 +114,10 @@ function ns.Install()
         return out
     end
     AltStable.CharacterMenuInvoke = function(id, char)
+        -- The tour's alts are made up: AltStable's own actions (forget, hide, favourite) would save them.
+        if ns.IsDemoChar and ns.IsDemoChar(char) and id ~= "astf_open" and id ~= "astf_link" then
+            ns.Print("Not on the tour's made-up alts.") return true
+        end
         if id == "astf_open" then ns.OpenPlan(Entry(char)) return true end
         if id == "astf_link" then ns.LinkPlan(Entry(char)) return true end
         return invoke(id, char)
