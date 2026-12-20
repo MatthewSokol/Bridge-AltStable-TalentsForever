@@ -47,8 +47,8 @@ if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 
 $stamp = [DateTimeOffset]::new([DateTime]::UtcNow.Date, [TimeSpan]::Zero)
 # Dev-only files stay out, as the BigWigs packager leaves them out (.pkgmeta ignore, do-not-package blocks):
-# (none yet; a demo tour's screenshot-mode file goes here)
-$devOnly = @()
+# DemoShots.lua is the tour's screenshot mode, which hides its DEMO label.
+$devOnly = @("DemoShots.lua")
 $files = @(Get-ChildItem $src -Recurse -File | Where-Object { $devOnly -notcontains $_.Name })
 $zip = [System.IO.Compression.ZipFile]::Open($zipPath, [System.IO.Compression.ZipArchiveMode]::Create)
 try {

@@ -109,6 +109,7 @@ local HELP = {
     "/astf - open the settings (also: /astf settings, /astf options)",
     "/astf status - what the bridge can see",
     "/astf log off||basic||verbose - chat logging",
+    "/astf demo - a short tour on made-up alts (/astf demo off ends it)",
 }
 SLASH_BRIDGEALTSTABLETF1 = "/astf"
 SlashCmdList.BRIDGEALTSTABLETF = function(msg)
@@ -120,6 +121,8 @@ SlashCmdList.BRIDGEALTSTABLETF = function(msg)
     elseif cmd == "log" then
         if ns.SetChatLevel(arg) then ns.Print("Chat logging: " .. arg)
         else ns.Print("Chat logging is " .. ns.ChatLevel() .. ". Choose off, basic or verbose.") end
+    elseif cmd == "demo" then
+        ns.DemoCommand(arg)
     elseif cmd == "help" then
         for _, l in ipairs(HELP) do ns.Print(l) end
     else

@@ -17,3 +17,7 @@ Core.lua
 Plan.lua
 UI.lua
 Demo.lua
+Tour.lua
+#@do-not-package@
+DemoShots.lua
+#@end-do-not-package@
