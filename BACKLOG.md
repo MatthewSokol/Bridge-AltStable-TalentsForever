@@ -6,7 +6,11 @@ Work to pick from. One line per item: `- [ ] P<n> **Title:** what and why (sourc
 
 ## Next
 
-- [ ] P1 **First screenshots:** the three listing shots (roster marks, plan tooltip, plan opened in Talents Forever), sitting 7 on the Pending screenshots page. Blocks the Beta (house rule: a feature that shows on screen ships with its first screenshot).
+- [ ] P1 **First screenshots** #screenshot-retake: 3 shots, not taken in the 2026-12-19 bridges sitting (only Integrations got shot). They block the Beta (house rule: a feature that shows on screen ships with its first screenshot). (screenshot sweep 2026-12-19; level: none)
+  - [ ] Shared setup: only AltStable, AltStableRoster, TalentsForeverBook, Bridge_AltStable_TalentsForever, !BugGrabber and BugSack on; log in on an alt with a Talents Forever plan (marks show only for alts with a plan whose talents Roster has read, at login on that alt); indoors or facing a wall. Real alt names, realms and guilds get painted out of the crops. Afterwards: addons, window positions and Auto Loot back
+  - [ ] `docs/screenshots/roster.png`: AltStable with plan marks. Staging: `/alts`, Account Summary tab, mouse off the window. Must show the whole window and at least two different marks (check, question mark, cross) in the Spec column
+  - [ ] `docs/screenshots/tooltip.png`: the plan tooltip. Staging: hover the Spec cell of an alt with a question mark or a cross. Must show the window plus the tooltip (plan name, points per tree, spent now, next talent)
+  - [ ] `docs/screenshots/plan.png`: the plan in Talents Forever. Staging: click that same Spec cell, leave the Load it / Stop note showing. Must show Talents Forever on that plan, planned talents outlined in gold
 - [ ] P2 **Demo tour:** `/astf demo` with made-up alts and plans, plus its screenshot mode (house rule; also lets later shots skip painting out real names).
 - [ ] P2 **Welcome and What's new popups:** once after install or upgrade, with Take the tour (house rule).
 - [ ] P2 **Promote workflow:** port AudioFlip's promote.yml and tools/cf-promote.js, so a Beta can become a Release without a rebuild.
