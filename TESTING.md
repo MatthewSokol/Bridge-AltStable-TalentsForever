@@ -6,23 +6,23 @@ A standing checklist: each unit of work adds its group under 2, so it always hol
 
 ## 1 Automated · 0 / 1
 
-- [ ] 1.1 `pipeline.js loop` passes (bracket check, `node tools/test.js`, install, installed copy verified) `auto executed · after each change` [beta]
+- [ ] 1.1 `pipeline.js loop` passes (bracket check, `node tools/test.js`, install, installed copy verified) `auto executed · after each change` [beta] [P1]
 
 ## 2 Plan on AltStable's Spec cell (#1, #2) · 0 / 9
 
-- [ ] 2.1 After a full game restart, `/astf status` says AltStable, Talents Forever and the Roster are ready or loaded, with no red lines and no Lua errors [beta]
-- [ ] 2.2 In AltStable's Account Summary, an alt whose talents follow its Talents Forever plan shows a green check after its spec [beta]
-- [ ] 2.3 Hovering that Spec cell shows "Talents Forever plan" with the plan's name, points per tree and status under AltStable's own lines [beta]
-- [ ] 2.4 Clicking the Spec cell of an alt of your own class opens Talents Forever with that plan outlined in gold next to yours; Stop takes the outline off and your plan is unchanged [beta]
-- [ ] 2.5 Clicking the Spec cell of an alt of another class switches Talents Forever to that class and outlines the plan [beta]
-- [ ] 2.6 Shift-clicking a Spec cell with a plan puts a Talents Forever link in the chat box (don't send it) [beta]
-- [ ] 2.7 Right-clicking an alt shows "Open plan in Talents Forever" and "Link plan in chat" above Forget, and both work; on an alt with no plan they're greyed out with the reason [beta]
-- [ ] 2.8 An alt with unspent talent points shows a yellow question mark, and its tooltip names the next talent to take [release]
-- [ ] 2.9 `/astf` opens the settings; the chat logging dropdown keeps the choice after `/reload` [release]
+- [ ] 2.1 After a full game restart, `/astf status` says AltStable, Talents Forever and the Roster are ready or loaded, with no red lines and no Lua errors [beta] [P1]
+- [ ] 2.2 In AltStable's Account Summary, an alt whose talents follow its Talents Forever plan shows a green check after its spec [beta] [P1]
+- [ ] 2.3 Hovering that Spec cell shows "Talents Forever plan" with the plan's name, points per tree and status under AltStable's own lines [beta] [P1]
+- [ ] 2.4 Clicking the Spec cell of an alt of your own class opens Talents Forever with that plan outlined in gold next to yours; Stop takes the outline off and your plan is unchanged [beta] [P1]
+- [ ] 2.5 Clicking the Spec cell of an alt of another class switches Talents Forever to that class and outlines the plan [beta] [P1]
+- [ ] 2.6 Shift-clicking a Spec cell with a plan puts a Talents Forever link in the chat box (don't send it) [beta] [P1]
+- [ ] 2.7 Right-clicking an alt shows "Open plan in Talents Forever" and "Link plan in chat" above Forget, and both work; on an alt with no plan they're greyed out with the reason [beta] [P1]
+- [ ] 2.8 An alt with unspent talent points shows a yellow question mark, and its tooltip names the next talent to take [release] [P2]
+- [ ] 2.9 `/astf` opens the settings; the chat logging dropdown keeps the choice after `/reload` [release] [P2]
 
 ## 3 Settings in Esc > Options and Integrations · 0 / 4
 
-- [ ] 3.1 After a full game restart, Esc > Options > AddOns lists "Integration: AltStable + Talents Forever" with the Chat logging dropdown and the status lines; a choice there sticks after `/reload` [beta]
-- [ ] 3.2 With Integrations installed, `/astf` and `/astf settings` open Integrations on this bridge's tab, showing the same page [beta]
-- [ ] 3.3 With Integrations disabled, `/astf settings` opens Esc > Options on this bridge's page [release]
-- [ ] 3.4 With this bridge disabled but both its addons enabled, Integrations' Recommended tab lists it under Ready to connect [release]
+- [ ] 3.1 After a full game restart, Esc > Options > AddOns lists "Integration: AltStable + Talents Forever" with the Chat logging dropdown and the status lines; a choice there sticks after `/reload` [beta] [P1]
+- [ ] 3.2 With Integrations installed, `/astf` and `/astf settings` open Integrations on this bridge's tab, showing the same page [beta] [P1]
+- [ ] 3.3 With Integrations disabled, `/astf settings` opens Esc > Options on this bridge's page [release] [P2]
+- [ ] 3.4 With this bridge disabled but both its addons enabled, Integrations' Recommended tab lists it under Ready to connect [release] [P2]
