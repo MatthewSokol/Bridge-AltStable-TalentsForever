@@ -29,9 +29,15 @@ function ns.OpenPlan(entry)
         if ns.demo then ns.Print("In the tour, only the alt of your own class opens in Talents Forever.") return end
         if tf.SetClass then tf.SetClass(p.cls) end
     end
+    local log = type(tf.log) == "table" and tf.log or {}
+    local before = #log
     local ok, opened = pcall(function() return tf.OpenLink(tf.Encode(p)) end)
     if not ok then ns.Print("Talents Forever couldn't open the plan: " .. tostring(opened)) return end
     if not opened then ns.Print("Talents Forever couldn't read the plan.") return end
+    -- Talents Forever keeps a failing listener's error only in its own log: show it, or the click looks dead.
+    for k = before + 1, #log do
+        if tostring(log[k]):find("LINK_OPENED", 1, true) then ns.Print("Talents Forever: " .. tostring(log[k])) end
+    end
     ns.Log("basic", "Opened a " .. p.cls:lower() .. " plan in Talents Forever.")
 end
 function ns.LinkPlan(entry)
@@ -68,17 +74,20 @@ end
 local function Decorate(row, i, char)
     local tip, cell = row.cellTips and row.cellTips[i], row.cells and row.cells[i]
     local entry = Entry(char)
+    -- Hook and set the entry before anything that can fail, so the click always works.
+    if tip then
+        tip.astfEntry = entry
+        if not tip.astfHooked then
+            tip.astfHooked = true
+            tip:RegisterForClicks("LeftButtonUp")
+            tip:HookScript("OnClick", OnClick)
+        end
+    end
     local cmp = entry and ns.Compare(entry, ns.RealFor(char.guid, char.class), char.level) or {}
     if cell and ICON[cmp.kind] then cell:SetText((cell:GetText() or "") .. " " .. ICON[cmp.kind]) end
     if not tip then return end
-    tip.astfEntry = entry
     -- AltStable shows cdLines under its own Spec lines; nothing else uses them on this cell.
     tip.cdLines = TipLines(entry, cmp)
-    if not tip.astfHooked then
-        tip.astfHooked = true
-        tip:RegisterForClicks("LeftButtonUp")
-        tip:HookScript("OnClick", OnClick)
-    end
 end
 
 local function AddMenuEntries(out, char)

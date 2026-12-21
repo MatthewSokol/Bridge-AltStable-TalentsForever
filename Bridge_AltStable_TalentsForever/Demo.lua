@@ -131,6 +131,8 @@ function ns.DemoDataOn()
     Swap(AltStable, "LiveSyncOn", function(orig) if ns.demo then return false end return orig() end)
     -- AltStable's sync uses its own "ALTSTABLE" prefix; nothing goes out under it during the tour.
     Swap(ChatThrottleLib, "SendAddonMessage", function(orig, self, prio, prefix, ...) if ns.demo and prefix == "ALTSTABLE" then return end return orig(self, prio, prefix, ...) end)
+    -- AltStable answers sync requests through C_ChatInfo directly, so CTL alone is not enough. Not a
+    -- protected function, and DemoDataOff puts the original back.
     Swap(C_ChatInfo, "SendAddonMessage", function(orig, prefix, ...) if ns.demo and prefix == "ALTSTABLE" then return end return orig(prefix, ...) end)
     local refuse = function(orig, ...) if ns.demo then ns.Print("Load it is off during the tour: these plans are made up.") return false end return orig(...) end
     Swap(tf, "TrialKeep", refuse)
