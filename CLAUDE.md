@@ -24,7 +24,7 @@ Pipeline: `.devroutine/pipeline.json`, run with the dev-routine skill.
 
 | Step | Shows | Screenshot |
 | --- | --- | --- |
-| marks | Account Summary with check, question mark and cross, one alt without a plan | docs/screenshots/roster.png |
+| marks | Account Summary with check, question mark and cross, one alt without a plan | shown in docs/screenshots/tooltip.png |
 | tooltip | Hover the question-mark alt's Spec cell: plan, points, free points, next talent | docs/screenshots/tooltip.png |
 | open | The own-class alt's plan opened in Talents Forever, outlined in gold | docs/screenshots/plan.png |
 | menu | Right-click and shift-click | none |

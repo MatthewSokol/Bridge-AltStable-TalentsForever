@@ -10,7 +10,7 @@ A standing checklist: each unit of work adds its group under 2, so it always hol
 
 ## 2 Plan on AltStable's Spec cell (#1, #2) · 0 / 9
 
-- [ ] 2.1 After a full game restart, `/astf status` says AltStable, Talents Forever and the Roster are ready or loaded, with no red lines and no Lua errors [beta] [P1]
+- [x] 2.1 After a full game restart, `/astf status` says AltStable, Talents Forever and the Roster are ready or loaded, with no red lines and no Lua errors [beta] [P1] (2026-12-20)
 - [x] 2.2 In AltStable's Account Summary, an alt whose talents follow its Talents Forever plan shows a green check after its spec [beta] [P1] (sitting 7, 2026-12-20)
 - [x] 2.3 Hovering that Spec cell shows "Talents Forever plan" with the plan's name, points per tree and status under AltStable's own lines [release] [P2] (sitting 7, 2026-12-20)
 - [ ] 2.4 Clicking the Spec cell of an alt of your own class opens Talents Forever with that plan outlined in gold next to yours; Stop takes the outline off and your plan is unchanged [release] [P2]
