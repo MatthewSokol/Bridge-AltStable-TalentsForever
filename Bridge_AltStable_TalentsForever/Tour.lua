@@ -91,7 +91,8 @@ function ns.DemoGo(n)
     end
     step = math.max(1, math.min(#STEPS, n or 1))
     local s = STEPS[step]
-    local ok, err = pcall(s.run)
+    -- The profiler already charges this to the bridge (its own button), so ns.LagStart skips it.
+    ns.selfRender = true; local ok, err = pcall(s.run); ns.selfRender = nil
     if not ok then ns.Log("verbose", "Tour step " .. s.id .. ": " .. tostring(err)) end
     local lines = s.lines()
     Panel(); Place()

@@ -147,7 +147,7 @@ function ns.DemoDataOff()
     Unswap()
     local tf = _G.TalentsForeverBook
     if tf and tf.trial and tf.TrialBack then tf.TrialBack() end
-    if AltStable and AltStable.RefreshSheet then pcall(AltStable.RefreshSheet) end
+    ns.selfRender = true; if AltStable and AltStable.RefreshSheet then pcall(AltStable.RefreshSheet) end; ns.selfRender = nil
 end
 
 -- Before the game saves: PLAYER_LEAVING_WORLD comes before PLAYER_LOGOUT, on logout and /reload alike.

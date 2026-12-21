@@ -6,11 +6,20 @@ local ADDON_NAME, ns = ...
 local LL = _G.LagLens
 local Clock = GetTimePreciseSec -- seconds; never debugprofilestart(), which resets everyone's clock
 
-local worstMs, worstAt = 0, 0 -- the slowest row of the last 60 seconds, and when
+-- The slowest row of this 30 s bucket and of the one before, and when: the worst of the last 30 to
+-- 60 seconds, and reading it changes nothing (API.md 2.3).
+local curK, cur, curAt, prev, prevAt = nil, 0, nil, 0, nil
+local function Worst(now)
+    local k = math.floor(now / 30)
+    if curK == k and prev > cur then return prev, prevAt end
+    if curK == k or curK == k - 1 then return cur, curAt end
+    return 0, nil
+end
 
--- Called around each RenderRow hook. Returns a start time, or nil when nothing is recording.
+-- Called around each RenderRow hook. Returns a start time, or nil when nothing is recording, or when
+-- the bridge itself drove the render (ns.selfRender: the profiler already charges that to the bridge).
 function ns.LagStart()
-    if LL and LL.Time and Clock and (not LL.IsRecording or LL.IsRecording()) then return Clock() end
+    if not ns.selfRender and LL and LL.Time and Clock and (not LL.IsRecording or LL.IsRecording()) then return Clock() end
 end
 
 function ns.LagRow(t0, failed)
@@ -22,16 +31,22 @@ function ns.LagRow(t0, failed)
         LL.Count(ADDON_NAME, "rows")
         if failed then LL.Count(ADDON_NAME, "errors") end
     end
-    if ms >= worstMs or now - worstAt > 60 then worstMs, worstAt = ms, now end
+    local k = math.floor(now / 30)
+    if curK ~= k then
+        if curK == k - 1 then prev, prevAt = cur, curAt else prev, prevAt = 0, nil end
+        curK, cur, curAt = k, 0, nil
+    end
+    if ms > cur then cur, curAt = ms, now end
 end
 
 if LL and LL.Provide then
     LL.Provide(ADDON_NAME, function()
-        local age = Clock and worstAt > 0 and (Clock() - worstAt) or nil
-        local recent = age and age <= 60
+        local now = Clock and Clock()
+        local ms, at = 0, nil
+        if now then ms, at = Worst(now) end
         return {
-            ["slowest row ms"] = recent and math.floor(worstMs * 100 + 0.5) / 100 or 0,
-            ["slowest row age s"] = recent and math.floor(age) or nil,
+            ["slowest row ms"] = math.floor(ms * 100 + 0.5) / 100,
+            ["slowest row age s"] = at and math.floor(now - at) or nil,
             ["hooks missing"] = #ns.problems,
         }
     end)
