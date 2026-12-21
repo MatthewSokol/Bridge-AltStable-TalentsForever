@@ -18,5 +18,5 @@ Every change made to this project's CurseForge pages through the browser: the pl
 - Done:
   - 1.1 tooltip.png uploaded (attachment 2448171), title and description set, featured; read back from the server: position 1, featured
   - 1.2 plan.png uploaded (attachment 2448172), title and description set; CurseForge marked the new upload featured by default, so Feature Media was switched off to match the approved "Featured: No"; read back: position 2, not featured
-  - 1.3 waiting: file 10491435 was still Processing at 02:05Z; the promotion runs once CurseForge approves it
-- Validation: https://claude.ai/artifact/SNGY5aW9RTVeykwkeFDFzs (1.1.a and 1.2.a pre-ticked from the server read-back; the public gallery was still empty at 02:05Z)
+  - 1.3 (done about 03:05Z) file 10491435 approved by CurseForge, then promoted on its Edit Project File page: Release Type Beta to Release, display name "Integration: AltStable + Talents Forever 1.0.0" ("(Beta)" dropped), changelog gained a "Not tested in game yet" list of the 11 unticked release rows (2.4-2.7, 2.9, 3.1-3.4, 4.2, 4.4). Backup first: docs/curseforge-backup/2026-12-21/file-10491435-before-promote.md. Read back from the server after a reload: releaseType 1 (Release), status 4 (Approved), the new name, and the changelog rendered as headings and lists. GitHub release v1.0.0 changed from pre-release to full release (latest)
+- Validation: https://claude.ai/artifact/SNGY5aW9RTVeykwkeFDFzs (1.1.a, 1.2.a and the 1.3 rows proved from the server pre-ticked; the public gallery was still empty at 02:05Z)
