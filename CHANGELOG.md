@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-21
+
 ### Added
 - **Demo tour:** `/astf demo` shows the bridge on four made-up alts in AltStable's own window: the plan marks, the tooltip, the plan opened in Talents Forever and the menu. Your alts come back when it ends, and nothing is saved.
 
