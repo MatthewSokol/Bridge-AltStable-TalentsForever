@@ -4,7 +4,7 @@
 ## Author: ViperXpyro
 ## Version: @project-version@
 ## Dependencies: AltStable, TalentsForeverBook
-## OptionalDeps: LagLens
+## OptionalDeps: Integrations, LagLens
 ## X-Bridge: AltStable, TalentsForeverBook
 ## X-Bridge-Command: /astf
 ## SavedVariables: BridgeAltStableTFDB
