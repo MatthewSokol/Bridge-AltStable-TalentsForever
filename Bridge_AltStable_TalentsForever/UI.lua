@@ -152,7 +152,9 @@ function ns.Install()
         hooksecurefunc(AltStable, "RenderRow", function(row, char, _, columns)
             for i, col in ipairs(columns or {}) do
                 if col.field == "talentSpec" then
+                    local t0 = ns.LagStart and ns.LagStart()
                     local ok, err = pcall(Decorate, row, i, char)
+                    if t0 then ns.LagRow(t0, not ok) end
                     if not ok then ns.Log("verbose", "Spec cell: " .. tostring(err)) end
                 end
             end

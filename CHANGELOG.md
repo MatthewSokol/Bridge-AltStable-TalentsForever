@@ -4,6 +4,7 @@
 
 ### Added
 - **Back to your own plan:** after the bridge opens an alt's plan in Talents Forever, closing its window shows your own class and plan again, and a **Back to mine** button in its title bar does the same without closing it.
+- **LagLens reports:** with LagLens installed, `/laglens` shows the time the bridge spends marking AltStable's Spec cells (the game counts it as AltStable's), how many rows it marked, and its slowest row of the last minute. Nothing changes without LagLens.
 
 ## [1.0.1] - 2026-12-22
 

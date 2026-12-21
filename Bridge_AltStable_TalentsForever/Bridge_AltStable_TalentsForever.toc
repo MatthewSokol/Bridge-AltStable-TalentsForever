@@ -4,6 +4,7 @@
 ## Author: ViperXpyro
 ## Version: @project-version@
 ## Dependencies: AltStable, TalentsForeverBook
+## OptionalDeps: LagLens
 ## X-Bridge: AltStable, TalentsForeverBook
 ## X-Bridge-Command: /astf
 ## SavedVariables: BridgeAltStableTFDB
@@ -17,6 +18,7 @@ Core.lua
 Plan.lua
 UI.lua
 Back.lua
+Reports.lua
 Demo.lua
 Tour.lua
 #@do-not-package@
