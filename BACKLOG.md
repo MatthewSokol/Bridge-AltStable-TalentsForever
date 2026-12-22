@@ -7,12 +7,14 @@ Work to pick from. One line per item: `- [ ] P<n> **Title:** what and why (sourc
 
 ## Next
 
+- [ ] P1 **Back to mine screenshot:** the first screenshot of the Back to mine button in Talents Forever's title bar (PR #10), needed before 1.0.2 ships as a Beta (house rule: a feature on screen needs its screenshot).
 - [ ] P2 **Welcome and What's new popups:** once after install or upgrade, with Take the tour (house rule).
 - [ ] P2 **Promote workflow:** port AudioFlip's promote.yml and tools/cf-promote.js, so a Beta can become a Release without a rebuild.
 - [ ] P2 **Integrations link:** once the first Beta is public, set this bridge's `url` in Integrations' Library.lua to its CurseForge page (Integrations repo).
 
 ## Later
 
+- [ ] P3 **Back to mine button style:** it uses the game's standard red button, which doesn't match Talents Forever's own art; restyle it to look like Talents Forever's title-bar buttons (user, 2026-12-22: "looks ok and is functional").
 - [ ] P3 **TOC category:** `## Category: Character` isn't one of the game's AddOn List categories; switch to Other.
 
 ## Done
