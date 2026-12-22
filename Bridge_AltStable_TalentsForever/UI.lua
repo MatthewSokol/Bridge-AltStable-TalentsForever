@@ -23,11 +23,20 @@ function ns.OpenPlan(entry)
     if not (tf and tf.OpenLink and tf.Encode) then ns.Print("Talents Forever isn't ready: /astf status says why.") return end
     if entry.stale then ns.Print("Log in on that character once so Talents Forever updates its plan.") return end
     local p = ns.CopyPlan(entry.plan)
-    -- Talents Forever outlines a build only on the class it shows: show the plan's class first.
-    if tf.plan and tf.plan.cls ~= p.cls then
+    -- Another class: Talents Forever outlines a build only over your own plan for the class it shows, which is
+    -- usually empty, so the click looked like an empty page (2026-12-22). When your plan for that class has no
+    -- points, the plan is loaded instead, through Talents Forever's own Load it (TF.TrialKeep): nothing of yours
+    -- is lost, and the alt's plan fills the trees (the user chose this, 2026-12-22). When it has points, Load it
+    -- would replace them, so the plan shows as outlines over yours and chat says so.
+    local other = tf.plan and tf.plan.cls ~= p.cls
+    local load = false
+    if other then
         -- In the tour that would change your saved plans: the tour opens only your own class.
         if ns.demo then ns.Print("In the tour, only the alt of your own class opens in Talents Forever.") return end
-        if tf.SetClass then tf.SetClass(p.cls) end
+        local cd = tf.CharDB and tf.CharDB()
+        local mine = type(cd) == "table" and type(cd.plans) == "table" and cd.plans[p.cls]
+        load = tf.TrialKeep and not (type(mine) == "table" and ns.Points(mine) > 0) or false
+        if not load and tf.SetClass then tf.SetClass(p.cls) end
     end
     local log = type(tf.log) == "table" and tf.log or {}
     local before = #log
@@ -37,6 +46,17 @@ function ns.OpenPlan(entry)
     -- Talents Forever keeps a failing listener's error only in its own log: show it, or the click looks dead.
     for k = before + 1, #log do
         if tostring(log[k]):find("LINK_OPENED", 1, true) then ns.Print("Talents Forever: " .. tostring(log[k])) end
+    end
+    local cls = p.cls:sub(1, 1) .. p.cls:sub(2):lower()
+    if load then
+        local kept = tf.trial and pcall(tf.TrialKeep)
+        if kept and tf.plan and tf.plan.cls == p.cls then
+            ns.Print("Loaded the plan as your " .. cls .. " plan in Talents Forever (yours had no points). Undo there takes you back to your own class.")
+        else
+            ns.Print("Talents Forever didn't load the plan: press its Load it to see it.")
+        end
+    elseif other then
+        ns.Print("Your own " .. cls .. " plan has points, so this plan shows as outlines over it. Talents Forever's Load it would replace yours.")
     end
     ns.Log("basic", "Opened a " .. p.cls:lower() .. " plan in Talents Forever.")
 end

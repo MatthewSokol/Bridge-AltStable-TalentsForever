@@ -15,6 +15,7 @@ Pipeline: `.devroutine/pipeline.json`, run with the dev-routine skill.
 ## Rules
 
 - Read the other addons' data and call their own functions only. Never write to `AltStableDB`, `AltStableRosterDB` or `TalentsForeverBookDB`, and never use `AltStable._test`.
+  - One exception, the user's choice (2026-12-22): clicking an alt of another class presses Talents Forever's own Load it (`TF.TrialKeep`) when the player's plan for that class has no points, so the alt's plan fills the trees. Talents Forever saves that itself; with points, the bridge never loads over them.
 - Every hook checks that the function it wraps exists, and `/astf status` says when one is missing.
 - No real character, guild or realm names anywhere in the repo.
 
