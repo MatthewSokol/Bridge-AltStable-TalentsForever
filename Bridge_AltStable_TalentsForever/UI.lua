@@ -59,6 +59,7 @@ function ns.OpenPlan(entry)
         ns.Print("Your " .. cls .. " plan in Talents Forever is already this plan.")
         if tf.UI and tf.UI.Show then pcall(tf.UI.Show) end
         ShowNow(tf, entry, p)
+        if ns.Viewing then ns.Viewing() end
         return
     end
     local log = type(tf.log) == "table" and tf.log or {}
@@ -82,6 +83,7 @@ function ns.OpenPlan(entry)
     elseif other then
         ns.Print("Your own " .. cls .. " plan has points, so this plan shows as outlines over it. Talents Forever's Load it would replace yours.")
     end
+    if ns.Viewing then ns.Viewing() end
     ns.Log("basic", "Opened a " .. p.cls:lower() .. " plan in Talents Forever.")
 end
 function ns.LinkPlan(entry)

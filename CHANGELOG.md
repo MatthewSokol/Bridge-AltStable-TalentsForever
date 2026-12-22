@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- **Back to your own plan:** after the bridge opens an alt's plan in Talents Forever, closing its window shows your own class and plan again, and a **Back to mine** button in its title bar does the same without closing it.
+
 ## [1.0.1] - 2026-12-22
 
 ### Fixed
