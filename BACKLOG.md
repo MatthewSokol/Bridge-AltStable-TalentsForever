@@ -7,7 +7,6 @@ Work to pick from. One line per item: `- [ ] P<n> **Title:** what and why (sourc
 
 ## Next
 
-- [ ] P1 **Click on an alt of another class opens an empty page:** in 1.0.0, clicking the Spec cell of an alt of another class switches Talents Forever to that class with your own (usually empty) plan for it, and shows the alt's plan only as gold outlines, so it reads as an empty spec page, with neither the alt's plan nor its current spec (user, 2026-12-22; screenshot pending). TESTING 2.5.
 - [ ] P2 **Welcome and What's new popups:** once after install or upgrade, with Take the tour (house rule).
 - [ ] P2 **Promote workflow:** port AudioFlip's promote.yml and tools/cf-promote.js, so a Beta can become a Release without a rebuild.
 - [ ] P2 **Integrations link:** once the first Beta is public, set this bridge's `url` in Integrations' Library.lua to its CurseForge page (Integrations repo).
@@ -18,6 +17,7 @@ Work to pick from. One line per item: `- [ ] P<n> **Title:** what and why (sourc
 
 ## Done
 
+- [x] P1 **Click on an alt of another class opens an empty page:** in 1.0.0, clicking the Spec cell of an alt of another class switches Talents Forever to that class with your own (usually empty) plan for it, and shows the alt's plan only as gold outlines, so it reads as an empty spec page, with neither the alt's plan nor its current spec (user, 2026-12-22; screenshot pending). TESTING 2.5. Fixed in PR #9: the plan loads when your plan for that class is empty, with its current talents outlined (2026-12-22).
 - [x] P1 **Bug: clicking the Spec cell doesn't open the plan:** the click is hooked before anything that can fail, and Talents Forever's hidden listener errors reach chat; confirmed opening in game (sitting 7, 2026-12-20).
 - [x] P1 **First screenshots:** `docs/screenshots/tooltip.png` (the tour's roster with all three marks and the plan tooltip, so it covers roster.png too) and `docs/screenshots/plan.png`, from `/astf demo` (sitting 7, 2026-12-20).
 - [x] P1 **Demo tour:** `/astf demo` with made-up alts and plans, plus its screenshot mode (feature/demo-tour, 2026-12-20).

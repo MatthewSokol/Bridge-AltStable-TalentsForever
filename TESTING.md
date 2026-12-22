@@ -14,7 +14,7 @@ A standing checklist: each unit of work adds its group under 2, so it always hol
 - [x] 2.2 In AltStable's Account Summary, an alt whose talents follow its Talents Forever plan shows a green check after its spec [beta] [P1] (sitting 7, 2026-12-20)
 - [x] 2.3 Hovering that Spec cell shows "Talents Forever plan" with the plan's name, points per tree and status under AltStable's own lines [release] [P2] (sitting 7, 2026-12-20)
 - [ ] 2.4 Clicking the Spec cell of an alt of your own class opens Talents Forever with that plan outlined in gold next to yours; Stop takes the outline off and your plan is unchanged [release] [P2]
-- [ ] 2.5 Clicking the Spec cell of an alt of another class switches Talents Forever to that class and outlines the plan [release] [P2]
+- [x] 2.5 Clicking the Spec cell of an alt of another class switches Talents Forever to that class and outlines the plan [release] [P2] (2026-12-22, loads the plan and outlines its talents now)
 - [ ] 2.6 Shift-clicking a Spec cell with a plan puts a Talents Forever link in the chat box (don't send it) [release] [P2]
 - [ ] 2.7 Right-clicking an alt shows "Open plan in Talents Forever" and "Link plan in chat" above Forget, and both work; on an alt with no plan they're greyed out with the reason [release] [P2]
 - [x] 2.8 An alt with unspent talent points shows a yellow question mark, and its tooltip names the next talent to take [release] [P2] (sitting 7, 2026-12-20)
