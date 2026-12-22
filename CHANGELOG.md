@@ -3,7 +3,7 @@
 ## [Unreleased]
 
 ### Fixed
-- **An alt of another class opened an empty page:** clicking its Spec cell showed your own, usually empty, plan for that class with the alt's plan only as outlines. Now the alt's plan fills the trees (loaded as your plan for that class, which had no points). If you have your own plan for that class, the outlines stay and chat says why.
+- **An alt of another class opened an empty page:** clicking its Spec cell showed your own, usually empty, plan for that class with the alt's plan only as outlines. Now the alt's plan fills the trees (loaded as your plan for that class, which had no points). Its current talents are outlined over the plan, and Talents Forever counts the points they share. If you have your own plan for that class, the plan's outlines stay and chat says why.
 
 ## [1.0.0] - 2026-12-21
 

@@ -34,7 +34,7 @@ function ns.PlanFor(guid, cf)
     local D = Data()
     -- Saved by an older Talents Forever: its talents are in an old order until the alt logs in.
     local stale = D and D.codeVersion and (p.cv or "7") ~= D.codeVersion or false
-    return { plan = p, name = name, count = 1 + #shelf, stale = stale }
+    return { plan = p, name = name, count = 1 + #shelf, stale = stale, guid = guid }
 end
 
 -- The alt's real talents as Talents Forever ranks, decoded from the build AltStable's Roster

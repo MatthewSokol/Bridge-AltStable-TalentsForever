@@ -16,6 +16,18 @@ local function Entry(char)
     return char and char.guid and ns.PlanFor(char.guid, char.class)
 end
 
+-- Outlines the alt's current talents over the plan Talents Forever shows: its footer then counts the points they
+-- share, and those only the plan or only the alt has (the user chose this, 2026-12-22).
+local function ShowNow(tf, entry, p)
+    local real = entry.guid and ns.RealFor(entry.guid, p.cls)
+    if real and tf.TryBuild then
+        tf.TryBuild({ cls = p.cls, ranks = real.ranks, level = tonumber(real.level) or p.level }, "its talents now")
+        ns.Print("The outlines are its talents now.")
+    else
+        ns.Print("AltStable hasn't read its talents yet: log in on it once to see them here.")
+    end
+end
+
 function ns.OpenPlan(entry)
     local tf = _G.TalentsForeverBook
     -- Every way out says why in chat: a silent return looked like a dead click (2026-12-20 sitting).
@@ -29,14 +41,25 @@ function ns.OpenPlan(entry)
     -- is lost, and the alt's plan fills the trees (the user chose this, 2026-12-22). When it has points, Load it
     -- would replace them, so the plan shows as outlines over yours and chat says so.
     local other = tf.plan and tf.plan.cls ~= p.cls
-    local load = false
+    local load, same = false, false
     if other then
         -- In the tour that would change your saved plans: the tour opens only your own class.
         if ns.demo then ns.Print("In the tour, only the alt of your own class opens in Talents Forever.") return end
         local cd = tf.CharDB and tf.CharDB()
         local mine = type(cd) == "table" and type(cd.plans) == "table" and cd.plans[p.cls]
         load = tf.TrialKeep and not (type(mine) == "table" and ns.Points(mine) > 0) or false
+        same = not load and type(mine) == "table" and tf.SamePoints and tf.SamePoints(mine, p) or false
         if not load and tf.SetClass then tf.SetClass(p.cls) end
+    elseif tf.plan and tf.SamePoints and p.cls ~= (UnitClassBase and UnitClassBase("player") or select(2, UnitClass("player"))) then
+        same = tf.SamePoints(tf.plan, p) -- still on the class an earlier click loaded
+    end
+    -- Loaded on an earlier click: your plan for that class is this plan, so show it with its talents now.
+    if same then
+        local cls = p.cls:sub(1, 1) .. p.cls:sub(2):lower()
+        ns.Print("Your " .. cls .. " plan in Talents Forever is already this plan.")
+        if tf.UI and tf.UI.Show then pcall(tf.UI.Show) end
+        ShowNow(tf, entry, p)
+        return
     end
     local log = type(tf.log) == "table" and tf.log or {}
     local before = #log
@@ -52,6 +75,7 @@ function ns.OpenPlan(entry)
         local kept = tf.trial and pcall(tf.TrialKeep)
         if kept and tf.plan and tf.plan.cls == p.cls then
             ns.Print("Loaded the plan as your " .. cls .. " plan in Talents Forever (yours had no points). Undo there takes you back to your own class.")
+            ShowNow(tf, entry, p)
         else
             ns.Print("Talents Forever didn't load the plan: press its Load it to see it.")
         end
