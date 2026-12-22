@@ -8,7 +8,7 @@ Work to pick from. One line per item: `- [ ] P<n> **Title:** what and why (sourc
 ## Next
 
 - [ ] P1 **Back to mine screenshot:** the first screenshot of the Back to mine button in Talents Forever's title bar (PR #10), needed before 1.0.2 ships as a Beta (house rule: a feature on screen needs its screenshot).
-- [ ] P2 **Ship the LagLens reports as 1.0.2:** PR #8. Once you have played it about 2 minutes (no Lua errors, `/laglens api` lists the bridge), merge it, make candidate 1.0.2 (with Back to mine) and push it as a Beta. After a few days, if LagLens shows no performance problems from the bridge (no snapshots triggered by it or listing it in cpu.top, a low ownMaxMs in its watchLog, no Lua errors), promote it to Release without asking (LagLens session, 2026-12-21).
+- [ ] P2 **Ship the LagLens reports as 1.0.2:** PR #8. Played 2026-12-22 (no Lua errors, `/laglens api` lists the bridge) and merged. Once the Back to mine screenshot exists, make candidate 1.0.2 (with Back to mine) and push it as a Beta. After a few days, if LagLens shows no performance problems from the bridge (no snapshots triggered by it or listing it in cpu.top, a low ownMaxMs in its watchLog, no Lua errors), promote it to Release without asking (LagLens session, 2026-12-21).
 - [ ] P2 **Welcome and What's new popups:** once after install or upgrade, with Take the tour (house rule).
 - [ ] P2 **Promote workflow:** port AudioFlip's promote.yml and tools/cf-promote.js, so a Beta can become a Release without a rebuild.
 - [ ] P2 **Integrations link:** once the first Beta is public, set this bridge's `url` in Integrations' Library.lua to its CurseForge page (Integrations repo).
