@@ -31,3 +31,10 @@ Every change made to this project's CurseForge pages through the browser: the pl
   - Surprise, stopped: read back after a reload, file 10491435 also lists LagLens (Optional Dependency), which was not added by hand: CurseForge seems to merge the default relations into a file when it is saved. The plan said 1.0.0 should not list LagLens. Not removed: waiting for the user
   - Follow-up, approved in chat ("Yes, remove it", 2026-12-22): LagLens removed from file 10491435 (the row's X shows only on hover, at a wide window), submitted ("Project file updated successfully"), read back after a reload: AltStable Required, Talents Forever Required, Integrations Optional; the changelog HTML unchanged. Lesson: saving a file merges the project's default relations into it, so set default relations last, or check each file's list after a save
 - Validation: https://claude.ai/artifact/SNGY5aW9RTVeykwkeFDFzs (rows 2.x)
+
+## 2026-12-25: 1.0.2 promoted to Release (project 1885633, file 10537890)
+
+- Approved in chat: "Promote now", asked as "Promote 1.0.2 to Release now, with the 10 untested rows listed as known issues?"
+- Done through the upload API (promote.yml, run 51866020357), not the author UI: changelog with "Not tested in game yet" first, then type Release and the name without "(Beta)".
+- Before: Beta, "... 1.0.2 (Beta)", the same changelog without the known issues (the v1.0.2 tag's CHANGELOG entry).
+- Read back on the author site: Release, the new name, the known issues in the changelog, relations unchanged (AltStable and Talents Forever Required; Integrations and LagLens Optional).
