@@ -8,6 +8,15 @@
 - **Back to your own plan:** after the bridge opens an alt's plan in Talents Forever, closing its window shows your own class and plan again, and a **Back to mine** button in its title bar does the same without closing it.
 - **LagLens reports:** with LagLens installed, `/laglens` shows the time the bridge spends marking AltStable's Spec cells (the game counts it as AltStable's), how many rows it marked, and its slowest row of the last 30 to 60 seconds. Nothing changes without LagLens.
 
+### Not tested in game yet
+- Clicking an alt of your own class, then Stop: the outline goes and your plan is unchanged
+- Shift-click links the plan in chat
+- The right-click menu entries
+- The chat logging dropdown keeps your choice after /reload
+- The settings page in Esc > Options and in the Integrations tab, and Integrations recommending the bridge
+- Load it says it's off in the tour
+- Verbose logging prints each click
+
 ## [1.0.1] - 2026-12-22
 
 ### Fixed
